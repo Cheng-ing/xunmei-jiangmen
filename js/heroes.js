@@ -133,18 +133,27 @@ const HERO_CFG = {
   driftSec: [150, 190, 230]        // 每行横移一圈用多少秒（数字越大越慢）
 };
 
-/* ---------- 通用：造一张"照片 + 占位"的图 ---------- */
+/* ---------- 通用：造一张"照片 + 占位"的图 ----------
+   照片路径写死在上面 HEROES 的 file 字段（都是 .jpg 原图）。
+   这里先要同名的 .webp 副本（体积小一半左右，由 tools/optimize-carousel.py 生成），
+   拿不到再退回 file 里写的 .jpg；两种都失败才算"待补照片"，露出姓名占位块。 */
+function webpOf(src) {
+  return src.replace(/\.jpe?g$/i, ".webp");
+}
 function makePhoto(h, altText) {
   const wrap = document.createElement("div");
   wrap.className = "photo";
   const img = document.createElement("img");
-  img.src = h.file;
   img.alt = altText;
   img.loading = "lazy";
   img.decoding = "async";
-  /* 照片还没放进来时，隐藏破图、露出下面的姓名占位块 */
-  img.addEventListener("error", () => wrap.classList.add("no-photo"));
+  let fellBack = false;
+  img.addEventListener("error", () => {
+    if (!fellBack) { fellBack = true; img.src = h.file; return; }
+    wrap.classList.add("no-photo");
+  });
   img.addEventListener("load", () => wrap.classList.remove("no-photo"));
+  img.src = webpOf(h.file);
   const ph = document.createElement("div");
   ph.className = "photo-ph";
   ph.innerHTML = `<b>${h.name}</b><span>待补照片</span>`;

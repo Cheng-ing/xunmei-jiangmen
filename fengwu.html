@@ -18,6 +18,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="寻美江门 · 侨都薪火">
   <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://cheng-ing.github.io/xunmei-jiangmen/fengwu.html">
+  <link rel="canonical" href="https://cheng-ing.github.io/xunmei-jiangmen/fengwu.html">
   <meta property="og:image" content="https://cheng-ing.github.io/xunmei-jiangmen/images/share-cover.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -35,6 +37,7 @@
   <link rel="stylesheet" href="css/fengwu.css">
 </head>
 <body class="fw-wrap">
+  <a class="skip-link" href="#main">跳到主内容</a>
   <nav class="site-nav">
     <div class="brand">寻美江门<small>侨都薪火</small></div>
     <ul>
@@ -48,9 +51,11 @@
     </ul>
   </nav>
 
+  <main id="main" tabindex="-1">
+
   <!-- ▼ 导语 + 四个板块的跳转（点一下平滑滚到对应小节） -->
   <section class="section" style="text-align:center;">
-    <h2 class="section-title" id="fwTop" tabindex="-1">侨都风物</h2>
+    <h2 class="section-title">侨都风物</h2>
     <div class="title-ornament"></div>
     <p class="section-sub">五邑滋味的来处，山水楼台的去处 —— 这一页不讲人物，讲江门这块地方本身</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
@@ -107,10 +112,10 @@
   <section class="section" id="routes">
     <h2 class="section-title">这样走</h2>
     <div class="title-ornament"></div>
-    <p class="section-sub">选天数和偏好 · 没有现成路线（或用了自定义天数）时，页面按规则自动凑一条，并写明每站的排序理由</p>
+    <p class="section-sub">选天数和偏好，看看每天怎么走、每站玩多久；想知道为什么这样安排，展开站点下方的说明。</p>
 
     <div class="rt-picker">
-      <div class="rt-group" id="routeDays">
+      <div class="rt-group">
         <span>几天</span>
         <button type="button" class="fw-day-chip on" data-days="1">1 天</button>
         <button type="button" class="fw-day-chip" data-days="2">2 天</button>
@@ -121,27 +126,34 @@
         <label class="rt-num">天数
           <input type="number" id="rtDays" min="0.5" max="7" step="0.5" value="2" inputmode="decimal" aria-label="自定义天数">
         </label>
-        <label class="rt-num">每天几站
-          <input type="number" id="rtPace" min="2" max="5" step="1" value="3" inputmode="numeric" aria-label="每天安排几站">
-        </label>
-        <span class="rt-hint">半天到 7 天 · 2～5 站</span>
+        <span class="rt-hint">半天到 7 天</span>
       </div>
-      <div class="rt-group" id="routePrefs">
+      <div class="rt-group">
         <span>想怎么玩</span>
         <button type="button" class="fw-pref-chip on" data-pref="eat">吃得地道</button>
         <button type="button" class="fw-pref-chip" data-pref="sea">看海吹风</button>
         <button type="button" class="fw-pref-chip" data-pref="cul">世遗与侨乡</button>
         <button type="button" class="fw-pref-chip" data-pref="rest">山水温泉</button>
       </div>
-      <div class="rt-group" id="routeMode">
+      <div class="rt-group">
         <span>怎么给</span>
         <button type="button" class="fw-mode-chip on" data-mode="hand">编者路线</button>
         <button type="button" class="fw-mode-chip" data-mode="auto">自动规划</button>
       </div>
+      <fieldset class="rt-pace" id="routePace" aria-describedby="rtPaceSummary" hidden>
+        <legend>每天几站 · 行程节奏</legend>
+        <div class="rt-pace-options">
+          <label class="rt-pace-option"><input type="radio" name="rtPace" value="2"><span><b>2 站</b><small>悠闲逛</small></span></label>
+          <label class="rt-pace-option"><input type="radio" name="rtPace" value="3" checked><span><b>3 站</b><small>均衡游</small></span></label>
+          <label class="rt-pace-option"><input type="radio" name="rtPace" value="4"><span><b>4 站</b><small>多走走</small></span></label>
+          <label class="rt-pace-option"><input type="radio" name="rtPace" value="5"><span><b>5 站</b><small>紧凑游</small></span></label>
+        </div>
+        <p class="rt-pace-summary" id="rtPaceSummary" role="status" aria-live="polite"></p>
+      </fieldset>
     </div>
     <div class="rt-out" id="routeOut"></div>
     <div class="fw-note">
-      <p>这些路线只是玩法建议，不构成行程承诺：车程、门票、开放时间和潮汐都要以现场为准。</p>
+      <p>停留时间是建议，自驾车程按区县粗估，不含堵车、停车和候船。出发前请用导航核对路线，门票、开放时间、潮汐和船班以现场信息为准。</p>
     </div>
   </section>
 
@@ -181,6 +193,8 @@
     <div class="fw-modal-body"></div>
   </div>
 
+  </main>
+
   <footer class="site-footer">
     <div class="foot-nav">
       <a href="index.html">首页</a><a href="jiangmen.html">寻美江门</a><a href="qiaobao.html">优秀侨胞</a><a href="feiyi.html">非遗传承人</a><a href="gongjiang.html">能工巧匠</a><a href="mofan.html">模范人物</a>
@@ -191,6 +205,7 @@
 
   <script src="js/common.js"></script>
   <!-- common.js 负责窄屏导航的横滑与"当前页那颗先滑到看得见"；本页没有信封，其它函数不会触发 -->
+  <script src="js/jiangmen-boundary.js"></script>
   <script src="js/fengwu.js"></script>
 </body>
 </html>

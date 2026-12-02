@@ -31,6 +31,36 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
+main { display: block; }
+/* skip-link 跳进来时会把焦点落到 <main> 上；鼠标点页面不该出现焦点框 */
+main:focus { outline: none; }
+
+/* 选中文字：深底配描金，跟整站配色一致 */
+::selection { background: rgba(201, 168, 106, .38); color: #fff8e6; }
+
+/* 滚动条：细窄、深色轨道、描金滑块（Firefox 用 scrollbar-*，WebKit 用伪元素） */
+html { scrollbar-color: rgba(201, 168, 106, .55) rgba(9, 14, 21, .6); scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(9, 14, 21, .6); }
+::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(9, 14, 21, .6); border-radius: 999px;
+  background: linear-gradient(180deg, #dcc087, #a8873f);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #f0dca9, #c9a86a); }
+
+/* 跳到主内容：平时缩在视口上方看不见，键盘 Tab 到它时滑下来（每页 <body> 后第一条） */
+.skip-link {
+  position: fixed; top: -80px; left: 50%; z-index: 200;
+  padding: 10px 22px; border-radius: 999px;
+  color: var(--ink); font-size: 14px; letter-spacing: 1px; white-space: nowrap;
+  background: linear-gradient(180deg, #f3e2b6, #c9a86a);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+  transform: translateX(-50%);
+  transition: top .22s cubic-bezier(.2, .8, .25, 1);
+}
+.skip-link:focus {
+  top: 8px; outline: 2px solid var(--paper); outline-offset: 3px;
+}
 
 /* ---------- 3. 顶部导航（所有页面共用同一份 HTML 结构） ---------- */
 .site-nav {
@@ -137,9 +167,23 @@ button { font-family: inherit; cursor: pointer; }
     0 10px 18px -7px rgba(0, 0, 0, .65),
     0 10px 16px -8px rgba(201, 168, 106, .55);
 }
+/* ---------- 3.5 「减少动态效果」总开关 ----------
+   系统里开了"减少动态效果"的人（前庭敏感、晕动症）看到的应该是静态页面：
+   这一条压在 base.css 里、用 !important 兜住全站所有文件 —— 后面各 css 自己那几段
+   reduced-motion 只管本文件的细节，漏掉的由这里补。
+   全站没有任何 JS 监听 transitionend / animationend（已核过），所以把时长压到
+   .01ms 只会让动作"瞬间到位"，不会卡住哪段逻辑。
+   .reveal 额外写死成可见：入场动画不跑时，内容不能停在 opacity:0 的起点上。 */
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
   .site-nav a.nav-link::after,
   .btn::after { animation: none; opacity: 0; }
+  .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- 4. 页脚 ---------- */

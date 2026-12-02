@@ -55,7 +55,10 @@ const ctx    = canvas.getContext("2d");
 canvas.width = canvas.height = GLOBE.res;
 
 const tex = new Image();
-tex.src = "images/earth.jpg";
+/* 贴图先要 WebP 副本（同样 2048×1024，体积约为 jpg 的一半），那张不在就退回 jpg 原图。
+   两份都由 tools/optimize-carousel.py 生成，改图后重跑一次即可。 */
+tex.onerror = () => { tex.onerror = null; tex.src = "images/earth.jpg"; };
+tex.src = "images/earth.webp";
 
 /* 预计算表：贴图取样的列偏移、行号，以及边缘明暗系数 */
 let mapX, mapY, shade, inside, texData = null, texW = 0, texH = 0, outImg = null;
@@ -108,8 +111,13 @@ function buildLookup() {
    每 (spinSec + holdSec) 秒为一个周期：
    前 spinSec 秒用 smoothstep 匀速转满 360°（起步略慢、收尾略稳），
    后 holdSec 秒停在"江门正对镜头"的位置。
-   用 Date.now() 而不是页面加载时刻 → 同一时刻刷新页面画面不变，挂机展示很稳。 */
+   用 Date.now() 而不是页面加载时刻 → 同一时刻刷新页面画面不变，挂机展示很稳。
+   系统里开了"减少动态效果"时不自转：直接停在江门正对镜头那一面，
+   拖动仍然能手动转 —— 那是访问者自己发起的动作，不属于自动动效。 */
+const REDUCE_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function centralLon(tSec) {
+  if (REDUCE_MOTION) return GLOBE.lon;
   const cyc = GLOBE.spinSec + GLOBE.holdSec;
   const k = Math.floor(tSec / cyc);
   const u = Math.min(1, (tSec % cyc) / GLOBE.spinSec);

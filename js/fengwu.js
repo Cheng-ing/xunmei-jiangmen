@@ -598,25 +598,25 @@ const QUIZ = [
    增删路线 = 增删下面 ROUTES 里的键；缺某个组合时页面改用自动规划补一条，不会空着。
    ------------------------------------------------------------ */
 const ROUTE_PREFS = [
-  { id: "eat",  name: "吃得地道", line: "按早点、午市、晚市排，一天三顿都不重样。" },
-  { id: "sea",  name: "看海吹风", line: "往南走：海岸、岛屿和退潮后的礁盘。" },
-  { id: "cul",  name: "世遗与侨乡", line: "碉楼、骑楼、侨村，一条看华侨怎么回乡建东西的线。" },
-  { id: "rest", name: "山水温泉", line: "爬山、水乡、泡汤，适合想放松不想赶路的两天。" }
+  { id: "eat",  name: "吃得地道", line: "跟着五邑的地方小吃和招牌菜一路尝。" },
+  { id: "sea",  name: "看海吹风", line: "沿着海岸看礁石、逛渔村，尝一口海味。" },
+  { id: "cul",  name: "世遗与侨乡", line: "逛碉楼、骑楼和侨村，看看华侨给家乡留下了什么。" },
+  { id: "rest", name: "山水温泉", line: "逛山林、走水边，到有温泉的站点还可以泡个汤。" }
 ];
 
 const ROUTES = {
-  "1-eat":  { line: "一天吃遍新会与台山各一样，路上不折腾。",
+  "1-eat":  { line: "从新会的陈皮和烧鹅吃起，再尝台山黄鳝饭和开平豆腐角。",
               stops: ["xinhui-chenpi", "gujing-shae", "taishan-huangshanfan", "kaiping-doufujiao"] },
-  "2-eat":  { line: "两天四顿重点餐，中间各插一个散步的地方。",
+  "2-eat":  { line: "尝恩平濑粉、鹤山水乡面和台山生蚝，中间逛古劳和赤坎。",
               stops: ["enping-laifen", "heshan-gulao", "heshan-gulao-mian", "kaiping-chikan", "taishan-shenghao", "pjiang-langua"] },
-  "3-eat":  { line: "三个区县轮着吃，每顿留一样主场。",
+  "3-eat":  { line: "三天尝五邑滋味，从蓬江凉瓜吃到恩平濑粉。",
               stops: ["pjiang-langua", "xinhui-chenpi", "gujing-shae", "taishan-huangshanfan", "taishan-shenghao", "kaiping-magang-e", "kaiping-doufujiao", "enping-lecai", "enping-laifen"] },
 
-  "1-sea":  { line: "当天往返的海线：早去晚回，只走沙滩与礁石。",
+  "1-sea":  { line: "去那琴半岛看礁石，再找家店尝台山生蚝。",
               stops: ["taishan-naqin", "taishan-shenghao"] },
-  "2-sea":  { line: "住一晚岛上，第二天清晨的海最值。",
+  "2-sea":  { line: "去川岛和那琴半岛看海，留一顿尝台山生蚝；出发前先查船班。",
               stops: ["taishan-chuandao", "taishan-naqin", "taishan-shenghao"] },
-  "3-sea":  { line: "三天把海岸线走成一条：礁石、岛屿、渔市。",
+  "3-sea":  { line: "看礁石和海岛，尝台山生蚝，再逛侨乡老建筑。",
               stops: ["taishan-naqin", "taishan-chuandao", "taishan-shenghao", "taishan-meijia", "kaiping-chikan"] },
 
   "1-cul":  { line: "一天看完碉楼和赤坎，两个点都在开平。",
@@ -626,11 +626,11 @@ const ROUTES = {
   "3-cul":  { line: "三天四地：碉楼、骑楼、水乡、西江边的老街。",
               stops: ["kaiping-diaolou", "kaiping-chikan", "taishan-meijia", "heshan-gulao", "pjiang-changdi", "xinhui-xiaoniaotiantang"] },
 
-  "1-rest": { line: "一天就近：城市山林加一碗水乡面。",
+  "1-rest": { line: "走一走江海白水带，再到鹤山吃碗古劳水乡面。",
               stops: ["jh-baishuidai", "heshan-gulao-mian"] },
-  "2-rest": { line: "两天一夜，上山泡汤，中间吃恩平。",
+  "2-rest": { line: "逛圭峰山、尝恩平簕菜，第二天留时间泡温泉。",
               stops: ["xinhui-guifeng", "enping-lecai", "enping-wenquan"] },
-  "3-rest": { line: "三天慢慢走：山、水、泉各一天。",
+  "3-rest": { line: "先逛新会的山林，再走古劳水乡，最后到古兜泡温泉。",
               stops: ["xinhui-guifeng", "xinhui-xiaoniaotiantang", "heshan-gulao", "enping-wenquan", "xinhui-gudou"] }
 };
 
@@ -660,9 +660,6 @@ const ROUTE_RULES = {
 const ROUTE_PLAN_CFG = {
   daysMin: 0.5,          // 自定义天数最少填半天
   daysMax: 7,            // 最多七天，再多这站的图鉴就不够排了
-  paceMin: 2,            // 每天最少几站
-  paceMax: 5,            // 每天最多几站
-  pace: 3,               // 默认每天三站：吃一顿、看两处，不算赶
   maxStops: 12,          // 一条自动路线最多几站
   startTowns: ["蓬江", "江海"]   // 第一站优先市区的站，到了就能开走
 };
@@ -772,12 +769,9 @@ function bindSceneryImgs(root) {
   });
 }
 
-/* ---------- 照片的来源说明：只写在代码里，页面上什么都不显示 ---------- */
-/* 条目给了 credit（摄影者 · 许可证）的，照片取自维基共享资源等自由版权图库：
-   在 <img> 前面写一段「照片来自网络素材」的 HTML 注释，页面上什么都不显示，
-   查看网页源码能看到，逐条清单在 images/scenery/README.md（那份清单不上线）。
-   没给 credit 的是本站实拍，不写这段注释 —— 那句话对实拍照片是假的。
-   ★ 那句话与格式只改下面 netComment() 一处。 */
+/* ---------- 照片来源标注：统一文案可见，逐图署名仍保留在 HTML 注释 ---------- */
+const SCENERY_PHOTO_SOURCE = "该美景照片均来源小红书等公开网络平台";
+const sceneryPhotoSource = `<span class="fw-photo-source">${SCENERY_PHOTO_SOURCE}</span>`;
 /* 注释里不能出现连续两个减号，文件名里真有就换成一个 */
 function netComment(item) {
   if (!item.credit) return "";
@@ -808,10 +802,12 @@ function cardHTML(item, kind) {
   const media = src
     ? `<div class="fw-media">${netComment(item)}${ph}<img src="${src}" alt="${item.name}${b.alt}" loading="lazy" decoding="async"${auto}><span class="fw-tag">${kind}</span>${b.tag}</div>`
     : `<div class="fw-media">${ph}<span class="fw-tag">${kind}</span></div>`;
+  const showSource = src && kind === "景";
   return `<button type="button" class="fw-card reveal${checked ? " checked" : ""}" data-fwid="${item.id}"
-            aria-label="看${item.name}的详细介绍">
+            aria-label="看${item.name}的详细介绍"${showSource ? ` aria-description="${SCENERY_PHOTO_SOURCE}"` : ""}>
             ${media}
             <b class="fw-name">${item.name}</b>
+            ${showSource ? sceneryPhotoSource : ""}
             <span class="fw-town">${item.town}</span>
             <p class="fw-line">${item.line}</p>
             ${checked ? '<span class="fw-checked">我去过</span>' : ""}
@@ -854,9 +850,11 @@ function openDetail(id) {
   const auto = src ? ` data-fwimg="${item.id}" data-fwkind="full"` : "";
   const ph = `<span class="fw-ph big" aria-hidden="true">${item.name.slice(0, 1)}</span>`;
   const body = modal.querySelector(".fw-modal-body");
+  const isScenery = SCENERY.includes(item);
   body.innerHTML =
     `<h2>${item.name}</h2>` +
-    `<p class="fw-m-town">${item.town} · ${FOOD.indexOf(item) >= 0 ? "侨都之味" : "侨都之景"}</p>` +
+    (src && isScenery ? sceneryPhotoSource : "") +
+    `<p class="fw-m-town">${item.town} · ${isScenery ? "侨都之景" : "侨都之味"}</p>` +
     `<div class="fw-m-media">${netComment(item)}${ph}${src ? `<img src="${src}" alt="${item.name}${b.alt}"${auto}>${b.tag}` : ""}</div>` +
     `<p class="fw-m-detail">${item.detail}</p>` +
     `<p class="fw-m-tip"><b>怎么去 / 怎么吃</b>${item.tip}</p>` +
@@ -974,12 +972,12 @@ function candidatesFor(prefId) {
   if (!rule) return out;
   all.forEach((item, ix) => {
     const s = ruleScore(item, rule);
-    if (s > 0) out.push({ item, score: s, ix, viaKind: !(rule.any || []).length, bonus: CURATED_IDS[item.id] ? 1 : 0 });
+    if (s > 0) out.push({ item, score: s, ix, bonus: CURATED_IDS[item.id] ? 1 : 0 });
   });
   (rule.add || []).forEach((id) => {
     const ix = all.findIndex((x) => x.id === id);
     const it = ix >= 0 ? all[ix] : null;
-    if (it && !out.some((c) => c.item.id === id)) out.push({ item: it, ix, score: 1, viaKind: false, bonus: CURATED_IDS[id] ? 1 : 0 });
+    if (it && !out.some((c) => c.item.id === id)) out.push({ item: it, ix, score: 1, bonus: CURATED_IDS[id] ? 1 : 0 });
   });
   (rule.drop || []).forEach((id) => {
     const i = out.findIndex((c) => c.item.id === id);
@@ -1012,7 +1010,7 @@ function clusterOrder(picked) {
 /* 天数 × 每天几站 = 要排几站，再从捞好的池子里取；offset 每加一次，往后挪一站重来 */
 function planStops(prefId, days, pace, offset) {
   const cands = candidatesFor(prefId);
-  const want = Math.max(2, Math.min(ROUTE_PLAN_CFG.maxStops, Math.round(days * pace)));
+  const want = Math.max(1, Math.min(ROUTE_PLAN_CFG.maxStops, Math.round(days * pace)));
   const take = Math.min(want, cands.length);
   if (!take) return { list: [], want, got: 0 };
   const rot = (((offset || 0) * take) % cands.length + cands.length) % cands.length;
@@ -1021,42 +1019,108 @@ function planStops(prefId, days, pace, offset) {
   return { list: clusterOrder(picked), want, got: take };
 }
 
-/* 一行"为什么"：先说为什么排在这个位置，再说凭什么是它。
-   只讲路线逻辑，不编车程时间和门票价格 —— 那些以现场为准。 */
-function stopWhy(c, i, list, pref, isAuto) {
-  const cur = c.item;
-  const prev = i ? list[i - 1].item : null;
-  let where;
-  if (!prev) {
-    where = ROUTE_PLAN_CFG.startTowns.indexOf(cur.town) >= 0
-      ? `${cur.town}在市区，到了就能开走，不用一早就赶路`
-      : `这一段从${cur.town}起头`;
-  } else if (prev.town === cur.town) {
-    where = `和上一站同在${cur.town}，连着走省一段车程`;
-  } else {
-    where = `从${prev.town}换到${cur.town}，这一带的站排在一起`;
-  }
-  const why = [];
-  if (c.bonus && !c.viaKind) why.push("编者在固定路线里也选了它");
-  if (c.viaKind) why.push(`${FOOD.indexOf(cur) >= 0 ? "美食" : "美景"}这一整类都算「${pref.name}」`);
-  else if (c.score > 1) why.push(`名字里带这条玩法的 ${c.score} 个关键词`);
-  else if (c.score === 1 && isAuto) why.push(`名字对得上「${pref.name}」`);
-  const head = isAuto ? "自动排在第" : "编者排在第";
-  return `${head}${i + 1}站：${where}${why.length ? "；选它：" + why.join("、") : ""}。`;
+const ROUTE_DISTRICTS = Object.fromEntries(JM_DISTRICTS.map((d) => [d.name.slice(0, -1), d]));
+const ROUTE_FERRIES = new Set(["taishan-chuandao", "xinhui-shibansha"]);
+const ROUTE_SNACKS = new Set(["xinhui-liangguo", "kaiping-doufujiao", "enping-shaobing", "heshan-hongcha", "enping-lecha"]);
+
+function routeStay(item, isFood) {
+  if (isFood) return ROUTE_SNACKS.has(item.id) ? "20–40 分钟" : "45–75 分钟";
+  if (item.id === "taishan-chuandao") return "半天到一天";
+  if (item.id === "xinhui-shibansha") return "2–3 小时";
+  if (/温泉|开平碉楼/.test(item.name)) return "2–4 小时";
+  if (/森林公园|^新会圭峰山$|古镇|水乡|半岛|茶谷/.test(item.name)) return "1.5–3 小时";
+  if (/观$|寺$|纪念馆|老街|旧址|小鸟天堂|葵博园/.test(item.name)) return "45–90 分钟";
+  return "1–2 小时";
 }
 
-/* 一站 = 编号 + 站名（点开弹层）+ 一句话 + 推荐理由 + 就地展开的详细介绍 */
-function rtStopHTML(c, i, list, pref, isAuto) {
-  const it = c.item;
-  const opened = rtState.open.indexOf(it.id) >= 0;
-  return `<div class="rt-stop${opened ? " open" : ""}">
-            <span class="rt-no">${i + 1}</span>
+function routeDrive(item, prev) {
+  if (!prev) return ROUTE_FERRIES.has(item.id) ? "从出发地到码头，另查船班" : "从出发地导航";
+  if (ROUTE_FERRIES.has(item.id) || ROUTE_FERRIES.has(prev.id)) return "涉及轮渡，查码头车程和船班";
+  if (item.town === prev.town) {
+    return ({ 蓬江: "15–45", 江海: "10–35", 新会: "20–80", 台山: "30–100", 开平: "15–60", 鹤山: "20–60", 恩平: "20–70" })[item.town] + " 分钟";
+  }
+  const [lon, lat] = ROUTE_DISTRICTS[item.town].center;
+  const [fromLon, fromLat] = ROUTE_DISTRICTS[prev.town].center;
+  const km = Math.hypot((lon - fromLon) * 103, (lat - fromLat) * 111);
+  const min = Math.max(15, Math.floor(km / 10) * 10);
+  const max = Math.ceil((km * 1.6 + 30) / 10) * 10;
+  return `${min}–${max} 分钟`;
+}
+
+function stopWhy(item, prev) {
+  const order = !prev ? `这天先从${item.town}玩起。`
+    : prev.town === item.town ? `逛完上一站，留在${item.town}接着走，不用换区县。`
+    : `逛完${prev.town}再去${item.town}，跨区这段记得多留些路上时间。`;
+  return `${order}${item.line}`;
+}
+
+function routeMapGeometry() {
+  const coordinates = JM_CITY.flat();
+  const lons = coordinates.map(([lon]) => lon);
+  const lats = coordinates.map(([, lat]) => lat);
+  const x0 = (Math.min(...lons) + Math.max(...lons)) / 2;
+  const y0 = (Math.min(...lats) + Math.max(...lats)) / 2;
+  const scale = 276 / (Math.max(...lats) - Math.min(...lats));
+  const project = ([lon, lat]) => [220 + (lon - x0) * scale * .93, 160 - (lat - y0) * scale];
+  return Object.entries(ROUTE_DISTRICTS).map(([town, district]) => ({
+    town,
+    point: project(district.center),
+    outline: district.rings.map((ring) => `M${ring.map((p) => project(p).map((n) => n.toFixed(1)).join(",")).join("L")}Z`).join(" ")
+  }));
+}
+
+const ROUTE_MAP = routeMapGeometry();
+const ROUTE_MAP_LABELS = { 蓬江: [-12, -12], 江海: [13, 0], 新会: [12, 16] };
+
+function routeMapHTML(items, start, day) {
+  const route = items.map((item) => item.town);
+  const areas = ROUTE_MAP.map(({ town, outline }) => `<path class="rt-map-area${route.includes(town) ? " active" : ""}" d="${outline}"/>`).join("");
+  const pins = ROUTE_MAP.map(({ town, point: [x, y] }) => {
+    const [dx, dy] = ROUTE_MAP_LABELS[town] || [12, -1];
+    const anchor = dx < 0 ? "end" : "start";
+    return `<g class="rt-map-pin${route.includes(town) ? " active" : ""}"><circle cx="${x}" cy="${y}" r="4"/><text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}">${town}</text></g>`;
+  }).join("");
+  const paths = route.slice(1).map((town, i) => {
+    if (town === route[i]) return "";
+    const [x, y] = ROUTE_MAP.find((p) => p.town === route[i]).point;
+    const [tx, ty] = ROUTE_MAP.find((p) => p.town === town).point;
+    const length = Math.hypot(tx - x, ty - y);
+    const ux = (tx - x) / length, uy = (ty - y) / length;
+    const bend = Math.min(24, Math.max(14, length * .28));
+    const cx = (x + tx) / 2 - uy * bend, cy = (y + ty) / 2 + ux * bend;
+    const ax = (x + tx + 2 * cx) / 4, ay = (y + ty + 2 * cy) / 4;
+    return `<path class="rt-map-leg" d="M${x},${y} Q${cx},${cy} ${tx},${ty}"/><path class="rt-map-arrow" d="M${ax - ux * 5 - uy * 3},${ay - uy * 5 + ux * 3} L${ax + ux * 2},${ay + uy * 2} L${ax - ux * 5 + uy * 3},${ay - uy * 5 - ux * 3}"/>`;
+  }).join("");
+  return `<figure class="rt-map">
+    <svg viewBox="55 7 330 306" role="img" aria-label="${day}区县动线：${route.join("、")}">
+      ${areas}${paths}${pins}
+    </svg>
+    <figcaption class="rt-map-caption">
+      <h4>当天怎么走</h4>
+      <ol>${items.map((item, i) => `<li><a href="#rt-stop-${item.id}"><span class="rt-map-no">${start + i + 1}</span><span>${item.name}<small>${item.town}</small></span></a></li>`).join("")}</ol>
+      <p>按区县中心示意；同区县的站共用一点，连线不是导航路线。</p>
+    </figcaption>
+  </figure>`;
+}
+
+function rtStopHTML(it, number, prev) {
+  const isFood = FOOD.includes(it);
+  const opened = rtState.open.includes(it.id);
+  return `<div id="rt-stop-${it.id}" class="rt-stop${opened ? " open" : ""}" tabindex="-1">
+            <span class="rt-no">${number}</span>
             <div class="rt-body">
               <button type="button" class="rt-name" data-fwid="${it.id}">${it.name}</button>
-              <p class="rt-meta">${it.town} · ${FOOD.indexOf(it) >= 0 ? "吃这一站" : "看这一站"} · ${it.line}</p>
-              <p class="rt-why">${stopWhy(c, i, list, pref, isAuto)}</p>
-              <button type="button" class="rt-more" data-rtmore="${it.id}">${opened ? "收起介绍" : "看详细介绍"}</button>
-              <div class="rt-detail"${opened ? "" : " hidden"}>
+              <p class="rt-meta">${it.town} · ${isFood ? "尝当地美食，自选店铺" : "游览景点"}</p>
+              <dl class="rt-times">
+                <div><dt>建议${isFood ? "用餐" : "游玩"}</dt><dd>${routeStay(it, isFood)}</dd></div>
+                <div><dt>${prev ? "上一站自驾粗估" : "当天首站"}</dt><dd>${routeDrive(it, prev)}</dd></div>
+              </dl>
+              <details class="rt-reason">
+                <summary>为什么这样走</summary>
+                <p class="rt-why">${stopWhy(it, prev)}</p>
+              </details>
+              <button type="button" class="rt-more" data-rtmore="${it.id}" aria-expanded="${opened}" aria-controls="rt-detail-${it.id}">${opened ? "收起介绍" : "看详细介绍"}</button>
+              <div class="rt-detail" id="rt-detail-${it.id}"${opened ? "" : " hidden"}>
                 <p>${it.detail}</p>
                 <p class="rt-tip"><b>怎么去 / 怎么玩</b>${it.tip}</p>
               </div>
@@ -1064,35 +1128,28 @@ function rtStopHTML(c, i, list, pref, isAuto) {
           </div>`;
 }
 
-/* 按"一天几站"切段，每段给一行天头。
-   自动规划用输入框里的每天几站；编者路线按总站数平摊到那几天，
-   免得一条一天的路线被切成"第 1 天 / 第 2 天"。 */
-function rtDaysHTML(list, pref, perDay, isAuto) {
+function rtDaysHTML(list, perDay, days) {
   const groups = [];
-  list.forEach((c, i) => {
-    const d = Math.floor(i / perDay);
-    if (!groups[d]) groups[d] = [];
-    groups[d].push(c);
-  });
-  return groups.map((g, gi) => {
-    const towns = [];
-    g.forEach((c) => { if (towns.indexOf(c.item.town) < 0) towns.push(c.item.town); });
-    return `<p class="rt-day">第 ${gi + 1} 天<span>${towns.join("、")} · ${g.length} 站</span></p>` +
-      g.map((c) => rtStopHTML(c, list.indexOf(c), list, pref, isAuto)).join("");
-  }).join("");
+  for (let start = 0; start < list.length; start += perDay) {
+    const group = list.slice(start, start + perDay).map((c) => c.item);
+    const towns = [...new Set(group.map((item) => item.town))];
+    const day = days < 1 ? "半天行程" : `第 ${groups.length + 1} 天${days % 1 && groups.length === Math.floor(days) ? " · 半天" : ""}`;
+    groups.push(`<section class="rt-day-group">
+      <h3 class="rt-day">${day}<span>${towns.join("、")} · ${group.length} 站</span></h3>
+      ${routeMapHTML(group, start, day)}
+      ${group.map((item, i) => rtStopHTML(item, start + i + 1, group[i - 1])).join("")}
+    </section>`);
+  }
+  if (groups.length < Math.ceil(days)) groups.push(`<p class="rt-extra">这条路线排了 ${groups.length} 天，其余时间可留作自由活动。</p>`);
+  return groups.join("");
 }
 
-/* 自定义天数那两个输入框，读出来并夹到合法范围 */
-function readCustomPlan() {
-  const cfg = ROUTE_PLAN_CFG;
-  const dEl = document.querySelector("#rtDays");
-  const pEl = document.querySelector("#rtPace");
-  let days = Number(dEl && dEl.value);
-  let pace = Number(pEl && pEl.value);
+function readRoutePlan() {
+  const day = document.querySelector(".fw-day-chip.on").dataset.days;
+  let days = Number(day === "x" ? document.querySelector("#rtDays").value : day);
   if (!(days > 0)) days = 2;
-  if (!(pace > 0)) pace = cfg.pace;
-  days = Math.min(cfg.daysMax, Math.max(cfg.daysMin, days));
-  pace = Math.min(cfg.paceMax, Math.max(cfg.paceMin, Math.round(pace)));
+  days = Math.min(ROUTE_PLAN_CFG.daysMax, Math.max(ROUTE_PLAN_CFG.daysMin, Math.round(days * 2) / 2));
+  const pace = Number(document.querySelector('input[name="rtPace"]:checked').value);
   return { days, pace };
 }
 
@@ -1111,14 +1168,13 @@ function renderRoutes() {
   const isCustom = dayChip.dataset.days === "x";
   if (customRow) customRow.hidden = !isCustom;
 
-  const plan = isCustom ? readCustomPlan() : { days: Number(dayChip.dataset.days), pace: ROUTE_PLAN_CFG.pace };
+  const plan = readRoutePlan();
   const curated = rtState.mode === "hand" ? ROUTES[`${plan.days}-${pref.id}`] : null;
   const title = `${daysLabel(plan.days)} · ${pref.name}`;
 
   let list, line, extra = "", isAuto;
   if (curated) {
-    // 编者自己写的路线：不再重复标"编者也选了它"（这句对固定路线本身是废话）
-    list = curated.stops.map(findFengwu).filter(Boolean).map((item) => ({ item, score: 0, bonus: 0, viaKind: false }));
+    list = curated.stops.map(findFengwu).filter(Boolean).map((item) => ({ item }));
     line = curated.line;
     isAuto = false;
   } else {
@@ -1126,28 +1182,27 @@ function renderRoutes() {
     list = r.list;
     line = pref.line;
     isAuto = true;
-    if (rtState.mode === "hand") extra = `「${title}」这条编者没写固定路线，下面这条是按规则自动凑的。`;
-    if (r.got < r.want) extra += ` 想排 ${r.want} 站，可这条玩法在图鉴里只有 ${r.got} 处对得上，剩下 ${r.want - r.got} 个位置空着，不硬塞。`;
+    if (rtState.mode === "hand") extra = "没有对应的编者路线，先看看这条自动推荐。";
+    if (r.got < r.want) extra += ` 找到了 ${r.got} 个符合这个玩法的地方，剩余时间可以留给自己。`;
   }
 
+  document.querySelector("#routePace").hidden = !isAuto;
+  const halfDay = plan.days % 1 ? ` · 半天按 ${Math.round(plan.pace / 2)} 站` : "";
+  const limit = Math.round(plan.days * plan.pace) > ROUTE_PLAN_CFG.maxStops ? `（最多 ${ROUTE_PLAN_CFG.maxStops} 站，其余时间自由活动）` : "";
+  document.querySelector("#rtPaceSummary").textContent = `每天 ${plan.pace} 站${halfDay} · 本次共 ${list.length} 站${limit}。跨区车程长或想多玩一会儿，可选少一点。`;
+
   if (!list.length) {
-    box.innerHTML = `<p class="fw-empty">「${title}」凑不出站来 —— 这条玩法在图鉴里一处都没匹配上，
-      去 js/fengwu.js 的 <code>ROUTE_RULES["${pref.id}"]</code> 里加个关键词。</p>`;
+    box.innerHTML = `<p class="fw-empty">暂时没有适合「${title}」的站点，试试换一种玩法。</p>`;
     return;
   }
 
   const perDay = curated ? Math.ceil(list.length / plan.days) : plan.pace;
-  const noteLead = isAuto
-    ? "这条是页面按「同一区县连着走」的规则从上面图鉴里凑的，不是实地踩线过的路线；"
-    : "这条是编者写的玩法建议，";
   box.innerHTML =
     `<p class="rt-line"><b>${title}</b>${line}</p>` +
     (extra ? `<p class="rt-extra">${extra.trim()}</p>` : "") +
-    rtDaysHTML(list, pref, perDay, isAuto) +
+    rtDaysHTML(list, perDay, plan.days) +
     (isAuto ? `<div class="rt-bar"><button type="button" class="btn" data-action="rt-shuffle">换一条</button>
-        <span>换一次往后挪 ${list.length} 站，把池子里下一批地方排进来</span></div>` : "") +
-    `<p class="rt-note">${noteLead}
-      车程、门票、开放时间和潮汐都以现场为准。点站名出弹层，点「看详细介绍」就地展开。</p>`;
+        <span>看看同一主题下的其他站点</span></div>` : "");
 }
 
 /* ---------- 分享长图：canvas 画一张竖版海报 ---------- */
@@ -1371,9 +1426,13 @@ document.addEventListener("click", (e) => {
   if (more) {
     const id = more.dataset.rtmore;
     const at = rtState.open.indexOf(id);
-    if (at >= 0) rtState.open.splice(at, 1);
-    else rtState.open.push(id);
-    renderRoutes();
+    const opened = at < 0;
+    if (opened) rtState.open.push(id);
+    else rtState.open.splice(at, 1);
+    more.setAttribute("aria-expanded", String(opened));
+    more.textContent = opened ? "收起介绍" : "看详细介绍";
+    document.getElementById(more.getAttribute("aria-controls")).hidden = !opened;
+    more.closest(".rt-stop").classList.toggle("open", opened);
     return;
   }
   /* 长图 */
@@ -1402,15 +1461,18 @@ if (kwInput) {
   kwInput.addEventListener("input", () => { state.kw = kwInput.value.trim(); renderCards(); });
 }
 
-/* 自定义天数、每天几站：输入即重画；离开输入框时把越界的数字修正回范围内 */
-["#rtDays", "#rtPace"].forEach((sel) => {
-  const el = document.querySelector(sel);
-  if (!el) return;
-  el.addEventListener("input", renderRoutes);
-  el.addEventListener("change", () => {
-    const p = readCustomPlan();
-    el.value = el === document.querySelector("#rtDays") ? p.days : p.pace;
-  });
+const routeDaysInput = document.querySelector("#rtDays");
+routeDaysInput.addEventListener("input", () => {
+  rtState.offset = 0;
+  renderRoutes();
+});
+routeDaysInput.addEventListener("change", () => {
+  routeDaysInput.value = readRoutePlan().days;
+  renderRoutes();
+});
+document.querySelector("#routePace").addEventListener("change", () => {
+  rtState.offset = 0;
+  renderRoutes();
 });
 
 /* 选地点 → 长图区跟着预选好，但要点"生成"才画 */

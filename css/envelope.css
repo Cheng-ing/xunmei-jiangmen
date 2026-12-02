@@ -24,38 +24,68 @@
   cursor: pointer; user-select: none;
   transition: transform .3s cubic-bezier(.2, .8, .25, 1);
 }
+/* 悬停：整封信轻轻浮起来，提示"这封可以拆" */
+.envelope:not(.opened):hover { transform: translateY(-4px); }
 /* 按下：整封信轻轻一沉，松手弹回 —— 像手指压了一下纸面 */
 .envelope:not(.opened):active {
-  transform: scale(.985);
-  transition-duration: .12s;
+  transform: translateY(-1px) scale(.985);
+  transition-duration: .09s;
 }
-/* 信封内壁（深色纸） */
+/* 键盘 Tab 到某一封信：和全站按钮同一圈描金双环（信封是 role=button，必须看得出来停在哪封） */
+.envelope:focus-visible { outline: none; }
+.envelope:focus-visible .envelope-back {
+  box-shadow:
+    0 0 0 2px var(--ink), 0 0 0 4px var(--gold),
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    0 18px 34px rgba(0, 0, 0, .5);
+}
+/* 信封内壁（深色纸）：顶面一道高光、底缘压暗，再加两层落影，纸才有厚度 */
 .envelope-back {
   position: absolute; inset: 0; border-radius: 8px;
-  background: linear-gradient(160deg, #d8c9ab, #b9a67f);
-  box-shadow: var(--shadow);
+  background: linear-gradient(160deg, #ded0b3, #b9a67f 62%, #a3906a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .38),
+    inset 0 -3px 6px rgba(90, 68, 34, .3),
+    0 4px 8px rgba(0, 0, 0, .3),
+    0 18px 34px rgba(0, 0, 0, .45);
 }
 /* 封口翻盖：顶部倒三角形 */
 .envelope-front {
   position: absolute; left: 0; right: 0; bottom: 0; height: 68%;
   border-radius: 0 0 8px 8px;
   background: linear-gradient(170deg, var(--paper), var(--paper-2));
-  box-shadow: 0 -2px 6px rgba(0,0,0,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .6),
+    0 -3px 8px rgba(0, 0, 0, .14),
+    0 -1px 0 rgba(120, 96, 54, .25);
 }
 .envelope-front::before { /* 翻盖下方的 V 形压痕装饰 */
   content: ""; position: absolute; left: 8%; right: 8%; top: 6%; height: 46%;
   background: linear-gradient(135deg, transparent 49.5%, rgba(0,0,0,.08) 50%),
               linear-gradient(225deg, transparent 49.5%, rgba(0,0,0,.08) 50%);
 }
-/* 火漆印 */
+/* 火漆印：先内高光再落影（和全站按钮同一顺序），悬停时亮一点 */
 .wax-seal {
   position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
   width: 46px; height: 46px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #c9584a, var(--red) 65%);
   color: #f6e9d8; font-family: var(--font-title); font-size: 18px;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 2px 4px rgba(255,255,255,.3);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, .35),
+    inset 0 -3px 6px rgba(90, 22, 14, .5),
+    0 3px 8px rgba(0, 0, 0, .35),
+    0 8px 14px -6px rgba(166, 58, 43, .6);
+  transition: box-shadow .3s, transform .3s cubic-bezier(.2, .8, .25, 1);
   z-index: 3;
+}
+.envelope:not(.opened):hover .wax-seal {
+  transform: translate(-50%,-50%) scale(1.06);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, .45),
+    inset 0 -3px 6px rgba(90, 22, 14, .5),
+    0 4px 10px rgba(0, 0, 0, .4),
+    0 10px 18px -6px rgba(166, 58, 43, .8);
 }
 /* 未拆封提示 */
 .env-tip {

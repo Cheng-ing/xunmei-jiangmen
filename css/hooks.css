@@ -21,8 +21,12 @@
 .hook-note summary {
   display: inline-block; cursor: pointer; list-style: none;
   color: rgba(201, 168, 106, .8); letter-spacing: 1px;
-  border-bottom: 1px dashed rgba(201, 168, 106, .35); padding-bottom: 2px;
+  border-bottom: 1px dashed rgba(201, 168, 106, .35); padding: 2px 6px;
+  border-radius: 6px;
+  transition: color .25s, border-color .25s;
 }
+.hook-note summary:hover { color: var(--gold); border-color: var(--gold); }
+.hook-note summary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold); }
 .hook-note summary::-webkit-details-marker { display: none; }
 .hook-note p { margin-top: 10px; }
 
@@ -59,10 +63,31 @@
   list-style: none; max-width: 980px; margin: 0 auto;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px;
 }
+/* 工序卡：和全站卡片同一套立体做法（顶面高光 + 底缘内阴影 + 两层落影 + 暖金投影），
+   悬停抬起来一点，让五道工序看起来是一块块能拿起来的牌子 */
 .step-list li {
   display: flex; gap: 14px; padding: 18px 20px;
-  background: rgba(9, 14, 21, .35);
+  background:
+    radial-gradient(120% 100% at 18% 0%, rgba(246, 239, 226, .07), transparent 58%),
+    rgba(9, 14, 21, .35);
   border: 1px solid rgba(201, 168, 106, .22); border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .1),
+    inset 0 -2px 4px rgba(0, 0, 0, .3),
+    0 3px 6px rgba(0, 0, 0, .28),
+    0 12px 22px -14px rgba(0, 0, 0, .7),
+    0 9px 14px -12px rgba(201, 168, 106, .28);
+  transition: transform .3s cubic-bezier(.2, .8, .25, 1), border-color .3s, box-shadow .3s;
+}
+.step-list li:hover {
+  transform: translateY(-4px); border-color: rgba(201, 168, 106, .55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .18),
+    inset 0 -2px 4px rgba(0, 0, 0, .32),
+    inset 0 0 16px rgba(201, 168, 106, .12),
+    0 6px 12px rgba(0, 0, 0, .32),
+    0 18px 30px -14px rgba(0, 0, 0, .78),
+    0 14px 20px -13px rgba(201, 168, 106, .45);
 }
 .step-no {
   flex: 0 0 auto; font-family: var(--font-title);
@@ -81,15 +106,46 @@
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
 }
 .tool-card {
-  background: rgba(9, 14, 21, .38);
+  background:
+    radial-gradient(120% 100% at 18% 0%, rgba(246, 239, 226, .07), transparent 58%),
+    rgba(9, 14, 21, .38);
   border: 1px solid rgba(201, 168, 106, .25); border-radius: var(--radius);
-  transition: border-color .25s, background .25s;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .1),
+    inset 0 -2px 4px rgba(0, 0, 0, .3),
+    0 3px 6px rgba(0, 0, 0, .28),
+    0 12px 22px -14px rgba(0, 0, 0, .7),
+    0 9px 14px -12px rgba(201, 168, 106, .28);
+  transition: border-color .28s, background .28s, box-shadow .28s,
+              transform .3s cubic-bezier(.2, .8, .25, 1);
 }
-.tool-card[open] { border-color: var(--gold); background: rgba(201, 168, 106, .07); }
+.tool-card:hover {
+  transform: translateY(-4px); border-color: rgba(201, 168, 106, .6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .18),
+    inset 0 -2px 4px rgba(0, 0, 0, .32),
+    inset 0 0 16px rgba(201, 168, 106, .12),
+    0 6px 12px rgba(0, 0, 0, .32),
+    0 18px 30px -14px rgba(0, 0, 0, .78),
+    0 14px 20px -13px rgba(201, 168, 106, .45);
+}
+.tool-card[open] {
+  border-color: var(--gold); background: rgba(201, 168, 106, .07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .2),
+    inset 0 0 18px rgba(201, 168, 106, .14),
+    0 6px 12px rgba(0, 0, 0, .32),
+    0 18px 30px -14px rgba(0, 0, 0, .78),
+    0 14px 20px -13px rgba(201, 168, 106, .5);
+}
 .tool-card summary {
   position: relative; cursor: pointer; list-style: none;
   display: flex; flex-direction: column; gap: 8px; padding: 20px;
+  border-radius: var(--radius);
+  transition: transform .22s cubic-bezier(.2, .8, .25, 1);
 }
+.tool-card summary:active { transform: scale(.985); transition-duration: .09s; }
+.tool-card summary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold); }
 .tool-card summary::-webkit-details-marker { display: none; }
 /* 右上角的"展开 / 收起"提示 */
 .tool-card summary::after {
@@ -133,6 +189,12 @@
   display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center;
   border: 1px solid rgba(201, 168, 106, .3); border-radius: var(--radius);
   background: radial-gradient(130% 130% at 15% 0%, rgba(166, 58, 43, .16), rgba(9, 14, 21, .5) 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .12),
+    inset 0 -2px 5px rgba(0, 0, 0, .35),
+    0 4px 8px rgba(0, 0, 0, .3),
+    0 18px 34px -16px rgba(0, 0, 0, .8),
+    0 14px 20px -14px rgba(201, 168, 106, .35);
 }
 /* 灯：外框用描金细线，火苗由 JS 加 .lit 点亮 */
 .xinhuo-lamp { position: relative; width: 110px; height: 150px; margin: 0 auto; }
@@ -201,6 +263,7 @@
 }
 .xinhuo-view:hover { color: var(--gold); }
 .xinhuo-view:active { transform: scale(.96); transition-duration: .09s; }
+.xinhuo-view:focus-visible { outline: none; border-radius: 6px; box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold); }
 .xinhuo-status { min-height: 1.8em; margin-top: 12px; font-size: 13px; line-height: 1.8; color: rgba(233, 226, 211, .65); }
 .xinhuo-status.ok { color: var(--gold); }
 
@@ -224,7 +287,10 @@
   padding: 26px clamp(18px, 3vw, 28px) 24px;
   border: 1px solid rgba(201, 168, 106, .38); border-radius: var(--radius);
   background: radial-gradient(130% 130% at 50% 0%, rgba(166, 58, 43, .16), #101a26 60%);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .16),
+    0 24px 70px rgba(0, 0, 0, .55),
+    0 0 60px rgba(201, 168, 106, .12);
   animation: xinhuo-modal-in .42s cubic-bezier(.16, 1, .3, 1) both;
 }
 .xinhuo-modal.closing .xinhuo-modal-body { animation: xinhuo-modal-out .22s cubic-bezier(.4, 0, .9, .4) both; }
@@ -237,6 +303,7 @@
 }
 .xinhuo-modal-close:hover { color: var(--gold); background: rgba(201, 168, 106, .12); }
 .xinhuo-modal-close:active { transform: scale(.9); transition-duration: .09s; }
+.xinhuo-modal-close:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold); }
 .xinhuo-modal-title {
   font-family: var(--font-title); font-weight: 400;
   font-size: 22px; letter-spacing: 4px; color: var(--gold); text-align: center;
@@ -254,7 +321,11 @@
 .xinhuo-list li {
   padding: 14px 16px; border-radius: 10px;
   border: 1px solid rgba(201, 168, 106, .22);
-  background: rgba(9, 14, 21, .48);
+  background: linear-gradient(165deg, rgba(246, 239, 226, .05), rgba(9, 14, 21, .48));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 228, .08),
+    0 2px 4px rgba(0, 0, 0, .25),
+    0 8px 16px -12px rgba(0, 0, 0, .7);
 }
 .xinhuo-list p { font-size: 14.5px; line-height: 1.9; color: rgba(233, 226, 211, .88); overflow-wrap: anywhere; }
 .xinhuo-list span {
