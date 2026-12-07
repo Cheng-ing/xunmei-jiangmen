@@ -81,7 +81,7 @@ const FOOD = [
     id: "xinhui-hechong", name: "新会禾虫", town: "新会", img: "images/fengwu/xinhui-hechong.jpg",
     line: "水田里收上来的禾虫，本地人拿它煎蛋、蒸猪肉。",
     detail: "禾虫是稻田里长出的一类环节动物，秋收前后随水从田里收上来。新会一带水田多，本地做法有禾虫煎蛋、禾虫蒸肉、瓦钵焗禾虫，咸鲜里带一点草药气，是季节性的重口好菜。",
-    tip: "一年就那一茬，见到再点；吐沙处理不干净会有泥味，挑做得久的店。"
+    tip: "一年两造，秋造最肥；吐沙处理不干净会有泥味，挑做得久的店。"
   },
   {
     id: "xinhui-liangguo", name: "新会陈皮凉果", town: "新会", img: "images/fengwu/xinhui-liangguo.jpg",
@@ -200,8 +200,8 @@ const FOOD = [
   },
   {
     id: "enping-shaobing", name: "恩平烧饼", town: "恩平", img: "images/fengwu/enping-shaobing.jpg",
-    line: "炉壁上贴出来的薄饼，芝麻咸香，墟日一袋一袋提。",
-    detail: "恩平烧饼是本地墟镇常见的传统饼食：面团包馅或压扁后贴进炉壁烤，出炉薄脆、带芝麻香，逢年过节和走亲戚时买得多。",
+    line: "炉壁上贴出来的糯米饼，外脆内糯，墟日一袋一袋提。",
+    detail: "恩平烧饼是本地墟镇常见的传统饼食：糯米粉做皮，面团包馅或压扁后贴进炉壁烤，出炉外脆内糯、带芝麻香，逢年过节和走亲戚时买得多。",
     tip: "趁热最脆，回软了干锅小火焙一下；密封能放几天，别冷藏。"
   },
   {
@@ -257,7 +257,7 @@ const SCENERY = [
   {
     id: "pjiang-ganzhichang", name: "江门甘蔗化工厂旧址", town: "蓬江", img: "images/scenery/pjiang-ganzhichang.jpg", realImg: true,
     line: "曾经号称“亚洲第一糖厂”，如今是留下来的工业遗产。",
-    detail: "江门甘蔗化工厂是江门近代工业的代表，曾被称为“亚洲第一糖厂”，现列入国家工业遗产名录。"
+    detail: "江门甘蔗化工厂是江门近代工业的代表，曾被称为“亚洲第一糖厂”，2021 年列入第五批国家工业遗产名录。"
           + "厂区遗存以工业建筑与构筑物为主，和骑楼街、博物馆一起构成江门另一种“老”：不是侨乡的老，是工厂的老。",
     tip: "对工业建筑有兴趣再专门去；能否进入与开放范围要先查清楚，别白跑。",
     credit: "Lhzss8 · CC BY-SA 4.0", creditFile: "File:江门甘化厂牌坊.jpg"
@@ -315,7 +315,7 @@ const SCENERY = [
   {
     id: "jh-changlang", name: "江海长廊生态园", town: "江海", img: "images/scenery/jh-changlang.jpg", realImg: true,
     line: "城里的一片农田乐园，看得到作物也摸得到动物。",
-    detail: "长廊生态园在江海区，是集生态观光、农耕体验、动物互动与研学营地为一体的都市农业园区，列为 A 级旅游景区。"
+    detail: "长廊生态园在江海区，是集生态观光、农耕体验、动物互动与研学营地为一体的都市农业园区，列为国家 AAA 级旅游景区。"
           + "适合带小孩待半天：田块、温室和互动区都在一处，不用长途奔波；对只想看风景的人来说这里偏游乐。",
     tip: "周末和节假日人多，工作日去体验更好；防晒和驱蚊都要带。"
   },
@@ -343,9 +343,9 @@ const SCENERY = [
   },
   {
     id: "xinhui-jingmei", name: "京梅功夫侨村", town: "新会", img: "images/scenery/xinhui-jingmei.jpg", realImg: true,
-    line: "一个把咏春的说法写进自己村史的古村。",
-    detail: "京梅村在新会崖门镇一带，以“功夫侨村”为旅游主题，列为 A 级旅游景区，村内保留祠堂、古井、旧巷与武术相关的展陈。"
-          + "这里的看点是村落本身而不是表演：巷道、祠堂和墙上关于咏春的说法，构成侨乡“武术随人出海”的一条证据链。",
+    line: "蔡李佛拳的发源地，村史里写着功夫如何随人出海。",
+    detail: "京梅村在新会崖门镇一带，是蔡李佛拳的发源地，以“功夫侨村”为旅游主题，列为国家 AAA 级旅游景区，村内保留祠堂、古井、旧巷与武术相关的展陈。"
+          + "这里的看点是村落本身而不是表演：巷道、祠堂和墙上关于蔡李佛拳的记载，构成侨乡“武术随人出海”的一条证据链。",
     tip: "别把村史说法当成定论，村里讲解与外部研究不完全一致；拍照别进人家厅堂。"
   },
   {
@@ -358,7 +358,7 @@ const SCENERY = [
   {
     id: "xinhui-shibansha", name: "石板沙疍家风情岛", town: "新会", img: "images/scenery/xinhui-shibansha.jpg", realImg: true,
     line: "西江中的一座沙洲岛，水上人家的吃法还留着。",
-    detail: "石板沙属新会，是一座江心岛，以疍家（水上人家）风情为旅游主题，列为 A 级旅游景区。"
+    detail: "石板沙属新会，是一座江心岛，以疍家（水上人家）风情为旅游主题，列为国家 AAA 级旅游景区。"
           + "岛上以河鲜、渔家生活与江岸风光为主，节奏很慢；把它当作“坐船上岛吃一顿”的短途更合适。",
     tip: "看班次再决定去不去，末班船时间要提前确认；周末饭点排队明显。"
   },
@@ -388,7 +388,7 @@ const SCENERY = [
   {
     id: "xinhui-yutai", name: "圭峰山玉台寺", town: "新会", img: "images/scenery/xinhui-yutai.jpg", realImg: true,
     line: "岭南四大名刹之一，藏在圭峰山半山腰。",
-    detail: "玉台寺在新会区北郊圭峰山南半山腰，相传始建于唐代，由僧一行（张遂）开山，历来被誉为岭南四大丛林古刹之一（另三座为韶关南华寺、潮州开元寺、肇庆鼎湖山庆云寺），是五邑一带最大的佛教圣地。"
+    detail: "玉台寺在新会区北郊圭峰山半山腰，相传始建于唐代，由僧一行（张遂）开山，历来被誉为岭南四大丛林古刹之一（另三座为韶关南华寺、潮州开元寺、肇庆鼎湖山庆云寺），是五邑一带最大的佛教圣地。"
           + "寺院顺山势而建，规模不算大，胜在林木与山径；旧时殿宇曾在 1939 年前后遭毁，现建筑多为后来修复重建。",
     tip: "和圭峰山一起走，别单独安排；进殿按寺院规矩来，别把这里当摄影棚。",
     credit: "Tim Wu · CC BY-SA 4.0", creditFile: "File:圭峰山玉台寺大雄宝殿 20260218.jpg"
@@ -425,7 +425,7 @@ const SCENERY = [
   {
     id: "taishan-haikou", name: "海口埠", town: "台山", img: "images/scenery/taishan-haikou.jpg", realImg: true,
     line: "侨批上岸的老码头，如今是一条骑楼街。",
-    detail: "海口埠在台山台城一带，曾是潭江水路上的侨乡码头，出洋的人从这里离开、侨汇与家书从这里上岸，列为 A 级旅游景区。"
+    detail: "海口埠在台山端芬镇，地处大同河与端芬河汇合处，曾是端芬人出洋的古码头，出洋的人从这里离开、侨汇与家书从这里上岸，列为国家 AAA 级旅游景区。"
           + "现存街面以骑楼为主，兼有侨批、华侨历史的展陈；把“下南洋”这件事讲成一个具体的岸，而不是一个抽象名词。",
     tip: "和台山华侨文化博物馆连着看更完整；傍晚江边有风，白天没什么遮阴。"
   },
@@ -440,14 +440,14 @@ const SCENERY = [
   {
     id: "taishan-naqin", name: "那琴半岛海岸", town: "台山", img: "images/scenery/taishan-naqin.jpg", realImg: true,
     line: "花岗岩把海岸雕成一片奇石，栈道贴着山脊走。",
-    detail: "台山北陡镇一带的海岸以巨石、礁群出名，长年被海蚀磨出圆润的形状。"
+    detail: "台山北陡镇一带的海岸以巨石、礁群出名，长年被海蚀磨出圆润的形状，现为国家 AAAA 级旅游景区。"
           + "景区把步道修在山脊与礁石之间，退潮时可以走到礁盘边看海蚀形态。",
     tip: "礁石滑，穿防滑鞋；涨退潮时间提前查好，退潮才有礁盘可走。"
   },
   {
     id: "taishan-wufeng", name: "五丰村东南亚风情区", town: "台山", img: "images/scenery/taishan-wufeng.jpg", realImg: true,
     line: "一个把东南亚归侨生活留在村里的地方。",
-    detail: "五丰村在台山市，是东南亚归侨聚居的村落，以“东南亚风情”为旅游主题，列为 A 级旅游景区。"
+    detail: "五丰村在台山市，是东南亚归侨聚居的村落，以“东南亚风情”为旅游主题，列为国家 AAA 级旅游景区。"
           + "看点在归侨带来的饮食与居住习惯：南洋风格的房屋、东南亚小吃和村史讲述，是侨乡“人回来”的那一半故事。",
     tip: "吃一趟比看一圈更有意义；进村先问清可参观的范围，别把民居当展厅。"
   },
@@ -461,15 +461,15 @@ const SCENERY = [
   {
     id: "kaiping-dashali", name: "大沙里欢茶谷", town: "开平", img: "images/scenery/kaiping-dashali.jpg", realImg: true,
     line: "茶田坡地上的营地，把采茶做成了能玩的东西。",
-    detail: "大沙里在开平市大沙镇一带，以茶田与山地景观为主的旅游区，列为 A 级旅游景区，有茶事体验、露营与亲子项目。"
+    detail: "大沙里在开平市大沙镇一带，以茶田与山地景观为主的旅游区，列为国家 AAA 级旅游景区，有茶事体验、露营与亲子项目。"
           + "这一带属于开平的山地片区，和碉楼水乡的平坦视野是两种江门：坡地、水库与茶园。",
     tip: "适合专门安排半天到一天；体验项目要预约，旺季当天到场多半排不上。"
   },
   {
     id: "kaiping-diaolou", name: "开平碉楼与村落", town: "开平", img: "images/scenery/kaiping-diaolou.jpg", realImg: true,
     line: "水田之间的多层楼群，2007 年列入世界遗产名录。",
-    detail: "开平现存碉楼千余座，把中国传统民居的格局和西式柱廊、穹顶、铁艺合在一起，"
-          + "多数是清末民初华侨回乡为防盗匪所建。自力村、锦江里、马降龙、立园是最常被走的几处，"
+    detail: "开平现存碉楼 1833 座，把中国传统民居的格局和西式柱廊、穹顶、铁艺合在一起，"
+          + "多数是清末民初华侨回乡为防盗匪所建。自力村、锦江里、马降龙、三门里是列入遗产名录的四处村落，"
           + "田间的观景台能把楼群和水塘倒影一起收进画面。",
     tip: "只有一天就在自力村和立园里选；夏天傍晚光线最好，但蚊子也最多，带驱蚊。",
     credit: "Kevin Poh · CC BY 2.0", creditFile: "File:KaipingDiaolou.jpg"
@@ -477,7 +477,7 @@ const SCENERY = [
   {
     id: "kaiping-jinjiangli", name: "锦江里与瑞石楼", town: "开平", img: "images/scenery/kaiping-jinjiangli.jpg", realImg: true,
     line: "开平现存最高的碉楼在这个黄氏华侨村里。",
-    detail: "锦江里在开平市蚬冈镇，紧靠潭江西岸，是世界文化遗产村落之一。村中瑞石楼楼高约 28 米，被称为“开平碉楼第一楼”，楼层高、外观装饰华美。"
+    detail: "锦江里在开平市蚬冈镇，紧靠潭江支流锦江，是世界文化遗产村落之一。村中瑞石楼楼高约 28 米，被称为“开平碉楼第一楼”，楼层高、外观装饰华美。"
           + "碉楼群四周山峦环抱、田陌纵横，欧式细部集中在这几栋楼上，是看“华侨想把什么盖回家”最直观的一处。",
     tip: "和自力村选一个就够，两个都像；瑞石楼能否登楼要先问。",
     credit: "Mx. Granger · CC0", creditFile: "File:锦江里.jpg"
@@ -485,7 +485,7 @@ const SCENERY = [
   {
     id: "kaiping-lichun", name: "立园", town: "开平", img: "images/scenery/kaiping-lichun.jpg", realImg: true,
     line: "华侨给自己造的园林，前园后宅，中西混在一处。",
-    detail: "立园在开平市，由华侨叶氏所建，把传统园艺、西洋建筑与江南水乡布局合在一起，是中国园林里少见的混合做法，属开平碉楼与村落世界遗产片区常走的一处。"
+    detail: "立园在开平市，由旅美华侨谢维立 1926—1936 年所建，把传统园艺、西洋建筑与江南水乡布局合在一起，是中国园林里少见的混合做法，现为全国重点文物保护单位，也是开平碉楼文化旅游区（5A）的组成部分。"
           + "园内有大牌坊、桥、堤、亭与居住楼群，装饰细部大量取自西式构件；和自力村的防御性碉楼对照着看，能看出华侨盖楼两种不同的心思。",
     tip: "半天足够；细部多，别只走主路，两侧小径才是看点。",
     credit: "Han Lei · CC BY-SA 3.0", creditFile: "File:开平立园 - panoramio.jpg"
@@ -545,7 +545,7 @@ const SCENERY = [
   {
     id: "enping-xiema", name: "歇马举人村", town: "恩平", img: "images/scenery/enping-xiema.jpg", realImg: true,
     line: "一个把“读书”当村业的古村，滨着锦江河。",
-    detail: "歇马村在恩平市圣堂镇，滨临锦江河，村史可上溯元代至正年间。该村因明清两代培养出大量科举功名人士而被称为“举人村”，现为中国历史文化名村、A 级旅游景区。"
+    detail: "歇马村在恩平市圣堂镇，滨临锦江河，村史可上溯元代至正年间。该村因明清两代培养出大量科举功名人士而被称为“举人村”，现为中国历史文化名村、国家 AAA 级旅游景区。"
           + "村内以祠堂、古巷、功名牌匾与家风展陈为主，布局讲究“读书进学”的寓意；对研究侨乡教育传统的人来说信息量比一般古村大。",
     tip: "看门匾和祠堂比看风景有用；村里路窄，开车进村不方便。"
   },
@@ -1372,7 +1372,20 @@ document.addEventListener("click", (e) => {
     ci.classList.toggle("on", on);
     ci.textContent = on ? "已打卡 ✓" : "我去过";
     const card = document.querySelector(`.fw-card[data-fwid="${ci.dataset.checkin}"]`);
-    if (card) card.classList.toggle("checked", on);
+    if (card) {
+      card.classList.toggle("checked", on);
+      /* 卡片上的「我去过」角标只在建卡时写过，这里补上/摘掉，
+         否则刚点过的那张卡要等刷新或换筛选才看得到角标 */
+      const badge = card.querySelector(".fw-checked");
+      if (on && !badge) {
+        const span = document.createElement("span");
+        span.className = "fw-checked";
+        span.textContent = "我去过";
+        card.appendChild(span);
+      } else if (!on && badge) {
+        badge.remove();
+      }
+    }
     updateCheckinCount();
     return;
   }
