@@ -346,7 +346,10 @@ GitHub Pages 地址：https://cheng-ing.github.io/xunmei-jiangmen/
 
 ## 维护者
 
-（待补充：维护者姓名、联系方式）
+- 庄嘉成
+- 陈俊安
+
+团队邮箱：3469134091@qq.com
 
 ## 致谢
 
