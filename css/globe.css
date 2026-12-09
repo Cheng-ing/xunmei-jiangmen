@@ -17,20 +17,6 @@
   font-family: var(--font-title); font-size: clamp(15px, 1.9vw, 19px);
   letter-spacing: 3px; color: rgba(233, 226, 211, .82);
 }
-/* 首屏按钮组：第一个填色，作为"从一封信开始"的主入口。
-   不在这里写 box-shadow/transform，按下与悬停的光效交给 .btn 的通用规则。 */
-.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.hero-cta .btn.primary {
-  background:
-    radial-gradient(130% 130% at 32% 18%, #fff3d0, transparent 55%),
-    linear-gradient(180deg, #dcc087, #b8934e);
-  color: var(--ink); font-weight: 700; border-color: #ecd9a8;
-}
-.hero-cta .btn.primary:hover {
-  background:
-    radial-gradient(130% 130% at 32% 18%, #fffaea, transparent 58%),
-    linear-gradient(180deg, #ecd7a4, #c9a45e);
-}
 .hero .hint { color: rgba(233, 226, 211, .6); font-size: 14px; letter-spacing: 2px; }
 /* 地球下方的小字读数：当前中央经线与江门是否可见，由 globe3d.js 写入 */
 .hero .readout {
